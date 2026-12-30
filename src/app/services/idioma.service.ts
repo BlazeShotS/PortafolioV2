@@ -13,12 +13,12 @@ const DICCIONARIO: Record<Idioma, DiccionarioIdioma> = {
       'Ingeniero Full Stack con 2 años diseñando sistemas escalables, APIs de baja latencia e interfaces rápidas sin librerías innecesarias.',
     hero_cta_work: 'Ver proyectos →',
     typewriter_segments: [
-      { text: 'Construyo software\nque ', cls: '' },
-      { text: 'aguanta', cls: 'text-acid italic font-normal' },
-      { text: ' tráfico\ny se ve impecable.', cls: '' },
+      { text: 'Construyo\nsoftware que\n', cls: '' },
+      { text: 'aguantan', cls: 'text-acid italic font-normal' },
+      { text: ' el tráfico\ny marcan la\ndiferencia.', cls: '' },
     ],
     work_kicker: '[01] Proyectos Destacados',
-    work_title: 'Sistemas en producción & casos reales',
+    work_title: 'Sistemas en producción',
     proj1_title: 'Sistema de Matrículas',
     proj1_desc:
       'Este sistema permite que los estudiantes de la Universidad Nova se matriculen según su mérito, evitando sobrecargas de solicitudes en el sistema y asegurando que todos puedan matricularse en la fecha indicada.',
@@ -68,12 +68,12 @@ const DICCIONARIO: Record<Idioma, DiccionarioIdioma> = {
       'Full Stack Engineer with 6 years designing scalable systems, low-latency APIs, and fast interfaces without bloated libraries.',
     hero_cta_work: 'View projects →',
     typewriter_segments: [
-      { text: 'I build software\nthat ', cls: '' },
+      { text: 'I build\nsoftware that\n', cls: '' },
       { text: 'handles', cls: 'text-acid italic font-normal' },
-      { text: ' traffic\nand looks sharp.', cls: '' },
+      { text: ' traffic\nand makes a\ndifference.', cls: '' },
     ],
     work_kicker: '[01] Featured Projects',
-    work_title: 'Production systems & real cases',
+    work_title: 'Production systems',
     proj1_title: 'Enrollment System',
     proj1_desc:
       'Allows students at Universidad Nova to enroll based on academic merit, preventing request overload and ensuring everyone can register on their scheduled date.',

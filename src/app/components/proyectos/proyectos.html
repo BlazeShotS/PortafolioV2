@@ -11,8 +11,8 @@
 
     <div class="border-t border-line">
       @for (proyecto of portafolioService.proyectos; track proyecto.id) {
-        <div class="project-row border-b border-line py-8 px-2 sm:px-4 grid md:grid-cols-12 gap-6 items-start">
-          <div class="md:col-span-1 font-mono text-xs text-acid pt-1">{{ proyecto.id }}</div>
+        <div class="project-row group border-b border-line py-8 px-2 sm:px-4 grid md:grid-cols-12 gap-6 items-start md:items-center">
+          <div class="md:col-span-1 font-mono text-xs text-acid md:self-start md:pt-1">{{ proyecto.id }}</div>
           <div class="md:col-span-4">
             <span class="font-mono text-[11px] uppercase tracking-widest text-muted">
               {{ proyecto.categoria }}
@@ -20,15 +20,39 @@
             <h3 class="project-title text-2xl font-bold tracking-tight mt-1 transition-colors">
               {{ idiomaService.textos()[proyecto.tituloKey] }}
             </h3>
-            <div class="flex flex-wrap gap-2 mt-3 font-mono text-[11px]">
+            <div class="mt-3 mb-3 overflow-hidden rounded border border-line bg-surface max-w-[260px] aspect-video">
+              <img
+                [src]="proyecto.imagen"
+                [alt]="idiomaService.textos()[proyecto.tituloKey]"
+                class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                loading="lazy"
+              />
+            </div>
+            <div class="flex flex-wrap gap-2 font-mono text-[11px]">
               @for (tec of proyecto.tecnologias; track tec) {
                 <span class="px-2 py-0.5 border border-line text-muted">{{ tec }}</span>
               }
             </div>
           </div>
-          <p class="md:col-span-6 text-sm text-muted leading-relaxed">
-            {{ idiomaService.textos()[proyecto.descripcionKey] }}
-          </p>
+          <div class="md:col-span-6 space-y-5">
+            <p class="text-sm text-muted leading-relaxed">
+              {{ idiomaService.textos()[proyecto.descripcionKey] }}
+            </p>
+            <div class="flex flex-wrap gap-3">
+              @for (repo of proyecto.repositorios; track repo.url) {
+                <a
+                  [href]="repo.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 border border-line bg-surface font-mono text-xs uppercase tracking-wider text-main hover:border-acid hover:text-acid transition-colors"
+                >
+                  <i class="fa-brands fa-github text-sm"></i>
+                  <span>{{ repo.etiqueta }}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              }
+            </div>
+          </div>
           <div class="md:col-span-1 flex md:justify-end">
             <span class="project-arrow font-mono text-lg text-muted transition-all">↗</span>
           </div>

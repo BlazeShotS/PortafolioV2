@@ -5,10 +5,10 @@ import { IdiomaService } from '../../services/idioma.service';
 import { ContactoService } from '../../services/contacto.service';
 import { PortafolioService } from '../../services/portafolio.service';
 
-interface ParteRenderizada {
-  tipo: 'texto' | 'salto';
-  valor?: string;
-  cls?: string;
+interface BloqueRenderizado {
+  texto: string;
+  cls: string;
+  saltoAntes: boolean;
 }
 
 @Component({
@@ -23,7 +23,7 @@ export class Hero implements OnDestroy {
   readonly contactoService = inject(ContactoService);
   readonly portafolioService = inject(PortafolioService);
 
-  readonly partes = signal<ParteRenderizada[]>([]);
+  readonly bloques = signal<BloqueRenderizado[]>([]);
   private temporizador?: ReturnType<typeof setTimeout>;
 
   constructor() {
@@ -32,7 +32,7 @@ export class Hero implements OnDestroy {
       if (isPlatformBrowser(this.platformId)) {
         this.iniciarTypewriter(segmentos);
       } else {
-        this.renderizarCompleto(segmentos);
+        this.bloques.set(this.construirBloques(segmentos, Number.MAX_SAFE_INTEGER));
       }
     });
   }
@@ -43,18 +43,31 @@ export class Hero implements OnDestroy {
     }
   }
 
-  private renderizarCompleto(segmentos: SegmentoTypewriter[]): void {
-    const resultado: ParteRenderizada[] = [];
+  private construirBloques(segmentos: SegmentoTypewriter[], limite: number): BloqueRenderizado[] {
+    const resultado: BloqueRenderizado[] = [];
+    let restantes = limite;
+
     for (const seg of segmentos) {
-      for (const ch of seg.text) {
-        if (ch === '\n') {
-          resultado.push({ tipo: 'salto' });
-        } else {
-          resultado.push({ tipo: 'texto', valor: ch, cls: seg.cls });
-        }
+      if (restantes <= 0) {
+        break;
       }
+
+      const recorte = seg.text.slice(0, restantes);
+      restantes -= recorte.length;
+
+      const lineas = recorte.split('\n');
+      lineas.forEach((linea, index) => {
+        if (index > 0 || linea.length > 0) {
+          resultado.push({
+            texto: linea,
+            cls: seg.cls,
+            saltoAntes: index > 0,
+          });
+        }
+      });
     }
-    this.partes.set(resultado);
+
+    return resultado;
   }
 
   private iniciarTypewriter(segmentos: SegmentoTypewriter[]): void {
@@ -62,26 +75,16 @@ export class Hero implements OnDestroy {
       clearTimeout(this.temporizador);
     }
 
-    const caracteres: ParteRenderizada[] = [];
-    for (const seg of segmentos) {
-      for (const ch of seg.text) {
-        if (ch === '\n') {
-          caracteres.push({ tipo: 'salto' });
-        } else {
-          caracteres.push({ tipo: 'texto', valor: ch, cls: seg.cls });
-        }
-      }
-    }
-
-    this.partes.set([]);
-    let indice = 0;
+    const total = segmentos.reduce((acc, seg) => acc + seg.text.length, 0);
+    let actual = 0;
+    this.bloques.set([]);
 
     const avanzar = () => {
-      if (indice >= caracteres.length) {
+      if (actual >= total) {
         return;
       }
-      this.partes.update((actual) => [...actual, caracteres[indice]]);
-      indice++;
+      actual++;
+      this.bloques.set(this.construirBloques(segmentos, actual));
       this.temporizador = setTimeout(avanzar, 38);
     };
 

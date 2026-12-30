@@ -11,30 +11,47 @@ export class PortafolioService {
     {
       id: '01',
       categoria: 'Matrícula',
+      imagen: 'images/Matricula.jpg',
       tituloKey: 'proj1_title',
       descripcionKey: 'proj1_desc',
       tecnologias: ['Java', 'Spring Boot', 'Angular', 'JWT'],
+      repositorios: [
+        { etiqueta: 'Code · Backend', url: 'https://github.com/BlazeShotS/Matricula-Universitaria' },
+        { etiqueta: 'Code · Frontend', url: 'https://github.com/BlazeShotS/Frontend-Matricula-Universitaria' },
+      ],
     },
     {
       id: '02',
       categoria: 'Librería',
+      imagen: 'images/Libreria.jpg',
       tituloKey: 'proj2_title',
       descripcionKey: 'proj2_desc',
       tecnologias: ['Python', 'Django', 'MySQL'],
+      repositorios: [
+        { etiqueta: 'Code', url: 'https://github.com/BlazeShotS/Sistema-Libreria' },
+      ],
     },
     {
       id: '03',
       categoria: 'Deportes',
+      imagen: 'images/Deportes.jpg',
       tituloKey: 'proj3_title',
       descripcionKey: 'proj3_desc',
       tecnologias: ['PHP', 'MySQL', 'Bootstrap'],
+      repositorios: [
+        { etiqueta: 'Code', url: 'https://github.com/BlazeShotS/Deportes' },
+      ],
     },
     {
       id: '04',
       categoria: 'MovilTech',
+      imagen: 'images/MovilTech.jpg',
       tituloKey: 'proj4_title',
       descripcionKey: 'proj4_desc',
       tecnologias: ['Java', 'Spring Boot', 'Thymeleaf'],
+      repositorios: [
+        { etiqueta: 'Code', url: 'https://github.com/BlazeShotS/Tienda-Celulares-Marcos-de-Desarrollo-' },
+      ],
     },
   ];
 

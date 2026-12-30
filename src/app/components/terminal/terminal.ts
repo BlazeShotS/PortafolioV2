@@ -40,8 +40,7 @@ export class Terminal {
       return;
     }
 
-    const respuesta =
-      this.portafolioService.comandosTerminal[cmd] ??
+    const respuesta = this.portafolioService.comandosTerminal[cmd] ??
       `Comando no encontrado: <span class="text-white">${this.escaparHtml(cmd)}</span>. Escribe <span class="text-acid">help</span>.`;
 
     this.lineas.update((actual) => [

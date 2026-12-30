@@ -6,13 +6,19 @@ export interface SegmentoTypewriter {
   cls: string;
 }
 
+export interface EnlaceRepositorio {
+  etiqueta: string;
+  url: string;
+}
+
 export interface Proyecto {
   id: string;
   categoria: string;
+  imagen: string;
   tituloKey: keyof DiccionarioIdioma;
   descripcionKey: keyof DiccionarioIdioma;
   tecnologias: string[];
-  enlace?: string;
+  repositorios: EnlaceRepositorio[];
 }
 
 export interface TecnologiaItem {

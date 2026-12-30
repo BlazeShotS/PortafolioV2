@@ -9,18 +9,8 @@
         </div>
 
         <h1
-          class="text-4xl sm:text-6xl lg:text-[4.5rem] font-bold tracking-tighter leading-[0.98] text-white uppercase min-h-[3.1em]">
-          <span>
-            @for (parte of partes(); track $index) {
-            @if (parte.tipo === 'salto') {
-            <br />
-            } @else if (parte.cls) {
-            <span [class]="parte.cls">{{ parte.valor }}</span>
-            } @else {
-            {{ parte.valor }}
-            }
-            }
-          </span><span class="inline-block w-[0.08em] h-[0.88em] bg-acid ml-1 align-middle cursor-blink"></span>
+          class="text-4xl sm:text-6xl lg:text-[4.25rem] font-bold tracking-tight leading-[1.02] text-white uppercase min-h-[4.2em]">
+          <span class="whitespace-pre-wrap">@for (bloque of bloques(); track $index) {@if (bloque.saltoAntes) {<br />}@if (bloque.texto) {<span [class]="bloque.cls">{{ bloque.texto }}</span>}}</span><span class="inline-block w-[0.08em] h-[0.88em] bg-acid ml-1 align-middle cursor-blink"></span>
         </h1>
 
         <p class="mt-6 max-w-xl font-mono text-xs sm:text-sm text-muted leading-relaxed">
