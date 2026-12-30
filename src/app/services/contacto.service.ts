@@ -5,7 +5,8 @@ import { IdiomaService } from './idioma.service';
 import { NotificacionService } from './notificacion.service';
 import { PortafolioService } from './portafolio.service';
 
-const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/abelpaulo.durandpalacios21@gmail.com';
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit'; //Dirección a la que Angular envía los datos.
+const WEB3FORMS_ACCESS_KEY = 'b4187174-1fc6-4290-8704-d9b177e5fc5a'; // Identifica tu formulario y el correo destinatario asociado.  | Access Key pública de Web3Forms (diseñada para usarse en el frontend).
 
 @Injectable({ providedIn: 'root' })
 export class ContactoService {
@@ -34,7 +35,7 @@ export class ContactoService {
   }
 
   /**
-   * Envío real del formulario mediante FormSubmit (AJAX / fetch con FormData).
+   * Envío real del formulario mediante Web3Forms (fetch con FormData).
    * Compatible con despliegues estáticos como Vercel sin necesidad de backend propio.
    */
   async enviarMensaje(datos: MensajeContacto): Promise<boolean> {
@@ -42,15 +43,15 @@ export class ContactoService {
 
     try {
       const formData = new FormData();
-      formData.append('_subject', `Nuevo mensaje desde tu portafolio — ${datos.nombre}`);
-      formData.append('_template', 'table');
-      formData.append('_replyto', datos.correo);
-      formData.append('_captcha', 'false');
-      formData.append('Nombre', datos.nombre);
-      formData.append('Correo', datos.correo);
-      formData.append('Mensaje', datos.mensaje);
+      formData.append('access_key', WEB3FORMS_ACCESS_KEY);
+      formData.append('subject', `Nuevo mensaje desde tu portafolio — ${datos.nombre}`);
+      formData.append('from_name', 'Portafolio Abel Durand');
+      formData.append('name', datos.nombre);
+      formData.append('email', datos.correo);
+      formData.append('replyto', datos.correo);
+      formData.append('message', datos.mensaje);
 
-      const respuesta = await fetch(FORMSUBMIT_ENDPOINT, {
+      const respuesta = await fetch(WEB3FORMS_ENDPOINT, {
         method: 'POST',
         headers: {
           Accept: 'application/json',
@@ -63,37 +64,26 @@ export class ContactoService {
       try {
         resultado = JSON.parse(textoCrudo) as { success?: boolean | string; message?: string };
       } catch {
-        console.error('[FormSubmit] Respuesta no JSON:', respuesta.status, textoCrudo);
+        console.error('[Web3Forms] Respuesta no JSON:', respuesta.status, textoCrudo);
       }
 
-      const enviadoOk =
-        respuesta.ok && resultado.success !== false && resultado.success !== 'false';
+      const enviadoOk = respuesta.ok && resultado.success !== false && resultado.success !== 'false';
 
       if (!enviadoOk) {
-        console.error('[FormSubmit] Error al enviar:', {
+        console.error('[Web3Forms] Error al enviar:', {
           status: respuesta.status,
           resultado,
           textoCrudo,
         });
 
-        const msg = (resultado.message ?? '').toLowerCase();
-        if (msg.includes('activation') || msg.includes('activate')) {
-          this.notificacionService.mostrar(
-            'REVISA TU GMAIL Y ACTIVA EL FORMULARIO DE FORMSUBMIT.',
-            5000,
-          );
-        } else if (resultado.message) {
-          this.notificacionService.mostrar(resultado.message.toUpperCase(), 4500);
-        } else {
-          this.notificacionService.mostrar(textos.form_error, 3500);
-        }
+        this.notificacionService.mostrar(textos.form_error, 3500);
         return false;
       }
 
       this.notificacionService.mostrar(textos.form_sent, 3200);
       return true;
     } catch (error) {
-      console.error('[FormSubmit] Error de red:', error);
+      console.error('[Web3Forms] Error de red:', error);
       this.notificacionService.mostrar(textos.form_error, 3500);
       return false;
     }
