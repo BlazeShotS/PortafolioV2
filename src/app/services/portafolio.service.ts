@@ -61,9 +61,12 @@ export class PortafolioService {
       icono: 'fa-solid fa-server text-acid text-sm',
       items: [
         { nombre: 'Java 17+', icono: 'fa-brands fa-java w-4 text-center text-base', color: '#F89820' },
-        { nombre: 'Spring Boot', icono: 'fa-solid fa-leaf w-4 text-center', color: '#6DB33F' },
+        { nombre: 'Spring Boot / Thymeleaf', icono: 'fa-solid fa-leaf w-4 text-center', color: '#6DB33F' },
         { nombre: 'Python', icono: 'fa-brands fa-python w-4 text-center text-base', color: '#FFD43B' },
         { nombre: 'Django', icono: 'fa-solid fa-layer-group w-4 text-center', color: '#44B78B' },
+        { nombre: 'PHP', icono: 'fa-brands fa-php w-4 text-center text-base', color: '#777BB4' },
+        { nombre: 'Laravel', icono: 'fa-brands fa-laravel w-4 text-center text-base', color: '#FF2D20' },
+        { nombre: 'MySQL', icono: 'fa-solid fa-database w-4 text-center', color: '#4479A1' },
       ],
     },
     {
@@ -71,19 +74,12 @@ export class PortafolioService {
       icono: 'fa-solid fa-code text-acid text-sm',
       items: [
         { nombre: 'Angular', icono: 'fa-brands fa-angular w-4 text-center text-base', color: '#DD0031' },
-        { nombre: 'HTML / CSS / JS', icono: 'fa-brands fa-html5 w-4 text-center text-base', color: '#E34F26' },
+        { nombre: 'JavaScript', icono: 'fa-brands fa-js w-4 text-center text-base', color: '#F7DF1E' },
+        { nombre: 'TypeScript', icono: 'fa-solid fa-file-code w-4 text-center text-base', color: '#3178C6' },
+        { nombre: 'HTML / CSS', icono: 'fa-brands fa-html5 w-4 text-center text-base', color: '#E34F26' },
         { nombre: 'SASS / CSS3', icono: 'fa-brands fa-sass w-4 text-center text-base', color: '#CC6699' },
         { nombre: 'Bootstrap 5', icono: 'fa-brands fa-bootstrap w-4 text-center text-base', color: '#7952B3' },
-      ],
-    },
-    {
-      tituloKey: 'stack_php',
-      icono: 'fa-brands fa-php text-acid text-base',
-      items: [
-        { nombre: 'PHP', icono: 'fa-brands fa-php w-4 text-center text-base', color: '#777BB4' },
-        { nombre: 'Laravel', icono: 'fa-brands fa-laravel w-4 text-center text-base', color: '#FF2D20' },
-        { nombre: 'MySQL', icono: 'fa-solid fa-database w-4 text-center', color: '#4479A1' },
-        { nombre: 'Thymeleaf', icono: 'fa-solid fa-seedling w-4 text-center', color: '#005F0F' },
+        { nombre: 'Tailwind CSS', icono: 'fa-solid fa-wind w-4 text-center text-base', color: '#38BDF8' },
       ],
     },
     {
@@ -93,6 +89,7 @@ export class PortafolioService {
         { nombre: 'AWS Cloud', icono: 'fa-brands fa-aws w-4 text-center text-base', color: '#FF9900' },
         { nombre: 'EC2 / RDS', icono: 'fa-solid fa-hard-drive w-4 text-center', color: '#F59E0B' },
         { nombre: 'Vercel', icono: 'fa-solid fa-play -rotate-90 w-4 text-center text-xs text-white' },
+        { nombre: 'Render', icono: 'fa-solid fa-cloud-arrow-up w-4 text-center text-sm', color: '#46E3B7' },
         { nombre: 'Git / GitHub', icono: 'fa-brands fa-git-alt w-4 text-center text-base', color: '#F05032' },
       ],
     },

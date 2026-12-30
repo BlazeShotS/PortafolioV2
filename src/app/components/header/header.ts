@@ -14,8 +14,16 @@ export class Header implements OnInit, OnDestroy {
   readonly idiomaService = inject(IdiomaService);
   readonly temaService = inject(TemaService);
 
-  readonly horaUtc = signal('00:00:00 UTC');
+  readonly horaPeru = signal('00:00:00 PET');
   private relojId?: ReturnType<typeof setInterval>;
+
+  private readonly formateadorPeru = new Intl.DateTimeFormat('es-PE', {
+    timeZone: 'America/Lima',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  });
 
   ngOnInit(): void {
     if (!isPlatformBrowser(this.platformId)) {
@@ -32,10 +40,6 @@ export class Header implements OnInit, OnDestroy {
   }
 
   private actualizarReloj(): void {
-    const ahora = new Date();
-    const hh = String(ahora.getUTCHours()).padStart(2, '0');
-    const mm = String(ahora.getUTCMinutes()).padStart(2, '0');
-    const ss = String(ahora.getUTCSeconds()).padStart(2, '0');
-    this.horaUtc.set(`${hh}:${mm}:${ss} UTC`);
+    this.horaPeru.set(`${this.formateadorPeru.format(new Date())} PET`);
   }
 }
