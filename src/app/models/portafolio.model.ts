@@ -83,7 +83,9 @@ export interface DiccionarioIdioma {
   form_msg_lbl: string;
   form_msg_ph: string;
   form_submit: string;
+  form_sending: string;
   form_sent: string;
+  form_error: string;
   footer_note: string;
   toast_dark: string;
   toast_light: string;

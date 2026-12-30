@@ -28,15 +28,17 @@ export class Contacto {
 
     this.enviando.set(true);
     try {
-      await this.contactoService.enviarMensaje({
+      const enviado = await this.contactoService.enviarMensaje({
         nombre: this.nombre().trim(),
         correo: this.correo().trim(),
         mensaje: this.mensaje().trim(),
       });
-      this.nombre.set('');
-      this.correo.set('');
-      this.mensaje.set('');
-      form.resetForm();
+      if (enviado) {
+        this.nombre.set('');
+        this.correo.set('');
+        this.mensaje.set('');
+        form.resetForm();
+      }
     } finally {
       this.enviando.set(false);
     }

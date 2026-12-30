@@ -54,7 +54,7 @@
         </div>
         <button type="submit" [disabled]="enviando()"
           class="w-full py-3.5 bg-acid text-white font-mono text-xs sm:text-sm font-bold uppercase tracking-wider hover:opacity-90 transition-opacity disabled:opacity-60 cursor-pointer">
-          {{ idiomaService.textos().form_submit }}
+          {{ enviando() ? idiomaService.textos().form_sending : idiomaService.textos().form_submit }}
         </button>
       </form>
     </div>
