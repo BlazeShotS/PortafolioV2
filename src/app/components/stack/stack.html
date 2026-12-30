@@ -1,0 +1,33 @@
+<section id="stack" class="border-b border-line bg-surface relative z-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 py-16 sm:py-24">
+    <div class="mb-12">
+      <p class="font-mono text-xs text-acid uppercase tracking-widest mb-2">
+        {{ idiomaService.textos().stack_kicker }}
+      </p>
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight uppercase">
+        {{ idiomaService.textos().stack_title }}
+      </h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      @for (categoria of portafolioService.stackCategorias; track categoria.tituloKey) {
+        <div class="border border-line bg-ink p-6 hover:border-blue-500/50 transition-colors">
+          <div class="flex items-center justify-between mb-5">
+            <h3 class="font-mono text-xs uppercase tracking-widest text-acid font-semibold">
+              {{ idiomaService.textos()[categoria.tituloKey] }}
+            </h3>
+            <i [class]="categoria.icono"></i>
+          </div>
+          <ul class="space-y-3 font-mono text-sm">
+            @for (item of categoria.items; track item.nombre) {
+              <li class="flex items-center gap-3">
+                <i [class]="item.icono" [style.color]="item.color ?? null"></i>
+                {{ item.nombre }}
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+</section>

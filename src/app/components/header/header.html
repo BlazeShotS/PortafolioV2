@@ -1,0 +1,35 @@
+<header class="sticky top-0 z-50 bg-ink/90 backdrop-blur-md border-b border-line">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between text-xs font-mono uppercase tracking-widest">
+    <a href="#top" class="flex items-center gap-3 text-white hover:text-acid transition-colors">
+      <span class="w-2.5 h-2.5 bg-acid inline-block"></span>
+      <span class="font-bold">A. DURAND // DEV</span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-8 text-muted">
+      <a href="#trabajo" class="hover:text-white transition-colors">{{ idiomaService.textos().nav_work }}</a>
+      <a href="#stack" class="hover:text-white transition-colors">{{ idiomaService.textos().nav_stack }}</a>
+      <a href="#terminal" class="hover:text-white transition-colors">{{ idiomaService.textos().nav_terminal }}</a>
+      <a href="#contacto" class="hover:text-white transition-colors">{{ idiomaService.textos().nav_contact }}</a>
+    </nav>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <span class="hidden lg:inline text-muted mr-1">{{ horaUtc() }}</span>
+      <button
+        type="button"
+        (click)="idiomaService.alternarIdioma()"
+        class="px-2.5 py-1.5 border border-line hover:border-acid hover:text-acid transition-colors font-semibold cursor-pointer"
+        aria-label="Cambiar idioma"
+      >
+        {{ idiomaService.etiquetaBoton() }}
+      </button>
+      <button
+        type="button"
+        (click)="temaService.alternarTema()"
+        class="px-2.5 py-1.5 border border-line hover:border-acid hover:text-acid transition-colors cursor-pointer"
+        aria-label="Cambiar tema"
+      >
+        <i [class]="temaService.icono()"></i>
+      </button>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,39 @@
+<section id="trabajo" class="border-b border-line relative z-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 py-16 sm:py-24">
+    <div class="mb-12">
+      <p class="font-mono text-xs text-acid uppercase tracking-widest mb-2">
+        {{ idiomaService.textos().work_kicker }}
+      </p>
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight uppercase">
+        {{ idiomaService.textos().work_title }}
+      </h2>
+    </div>
+
+    <div class="border-t border-line">
+      @for (proyecto of portafolioService.proyectos; track proyecto.id) {
+        <div class="project-row border-b border-line py-8 px-2 sm:px-4 grid md:grid-cols-12 gap-6 items-start">
+          <div class="md:col-span-1 font-mono text-xs text-acid pt-1">{{ proyecto.id }}</div>
+          <div class="md:col-span-4">
+            <span class="font-mono text-[11px] uppercase tracking-widest text-muted">
+              {{ proyecto.categoria }}
+            </span>
+            <h3 class="project-title text-2xl font-bold tracking-tight mt-1 transition-colors">
+              {{ idiomaService.textos()[proyecto.tituloKey] }}
+            </h3>
+            <div class="flex flex-wrap gap-2 mt-3 font-mono text-[11px]">
+              @for (tec of proyecto.tecnologias; track tec) {
+                <span class="px-2 py-0.5 border border-line text-muted">{{ tec }}</span>
+              }
+            </div>
+          </div>
+          <p class="md:col-span-6 text-sm text-muted leading-relaxed">
+            {{ idiomaService.textos()[proyecto.descripcionKey] }}
+          </p>
+          <div class="md:col-span-1 flex md:justify-end">
+            <span class="project-arrow font-mono text-lg text-muted transition-all">↗</span>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,63 @@
+<section id="terminal" class="border-b border-line relative z-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 py-16 sm:py-24">
+    <div class="grid lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-4 space-y-4">
+        <p class="font-mono text-xs text-acid uppercase tracking-widest">
+          {{ idiomaService.textos().term_kicker }}
+        </p>
+        <h2 class="text-3xl font-bold tracking-tight uppercase">
+          {{ idiomaService.textos().term_title }}
+        </h2>
+        <p class="text-sm text-muted leading-relaxed">
+          {{ idiomaService.textos().term_desc }}
+        </p>
+        <div class="flex flex-wrap gap-2 pt-2 font-mono text-xs">
+          @for (atajo of atajos; track atajo) {
+            <button
+              type="button"
+              (click)="ejecutarComando(atajo)"
+              class="px-2.5 py-1.5 border border-line hover:border-acid hover:text-acid transition-colors cursor-pointer"
+            >
+              {{ atajo }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="terminal-box lg:col-span-8 border border-line bg-surface font-mono text-xs sm:text-sm">
+        <div class="flex items-center justify-between px-4 py-2.5 border-b border-line text-muted text-xs">
+          <span>abel&#64;production: ~/portfolio</span>
+          <span>bash — 80x24</span>
+        </div>
+
+        <div #salidaRef id="terminal-output" class="p-5 h-72 overflow-y-auto space-y-2 text-neutral-300">
+          @for (linea of lineas(); track $index) {
+            @if (linea.tipo === 'entrada') {
+              <div>
+                <span class="text-acid">guest&#64;adurand:~$</span> {{ linea.contenido }}
+              </div>
+            } @else {
+              <div class="text-muted pb-2" [innerHTML]="linea.contenido"></div>
+            }
+          }
+        </div>
+
+        <form (ngSubmit)="enviarFormulario()" class="border-t border-line px-5 py-3 flex items-center gap-2">
+          <span class="text-acid shrink-0">guest&#64;adurand:~$</span>
+          <input
+            id="terminal-input"
+            name="comando"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            [ngModel]="comandoActual()"
+            (ngModelChange)="comandoActual.set($event)"
+            placeholder="help, stack, projects, contact..."
+            class="w-full bg-transparent text-white focus:outline-none"
+          />
+          <span class="w-2 h-4 bg-acid cursor-blink shrink-0"></span>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

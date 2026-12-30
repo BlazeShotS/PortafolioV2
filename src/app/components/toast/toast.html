@@ -1,0 +1,7 @@
+<div
+  class="fixed bottom-6 left-1/2 -translate-x-1/2 pointer-events-none transition-all duration-200 px-4 py-2.5 bg-acid text-white font-mono text-xs font-bold uppercase tracking-wider z-50"
+  [class.translate-y-16]="!notificacionService.visible()"
+  [class.opacity-0]="!notificacionService.visible()"
+>
+  {{ notificacionService.mensaje() }}
+</div>
